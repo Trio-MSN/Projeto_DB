@@ -1,30 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .Button a{
+            text-decoration: none;
+        }
+    </style>
 </head>
 <body>
-    <div className='container'>
-            <div>
-                <p className='Logo'>Game Library</p>
-            </div>.
-            <div className="Input">
-                <p className="Text">Nome</p>
-                <input type="Text" className='Text' placeholder="Nome"></input>
-            </div>
-            <div className="Input">
-                <p className="Text">Email</p>
-                <input type="Text" className='Text' placeholder="exemplo@email.com"></input>
-            </div>
-            <div className="Input">
-                <p className="Text">Senha</p>
-                <input type="password" className='Text' placeholder="Senha"></input>
-            </div>
-            <button className='Button'><a href="Home.html">Cadastrar-se</a></button>
-            <a href='/'><p className='Text'>Tem Conta? Entre</p></a>
-        </div>
+    <form id="form-cadastro" class="container">
+    <p class="Logo">Game Library</p>
+
+    <div class="Input">
+      <p class="Text">Nome</p>
+      <input id="nome" type="text" class="Text" placeholder="Nome" required>
+    </div>
+
+    <div class="Input">
+      <p class="Text">Email</p>
+      <input id="email" type="email" class="Text" placeholder="exemplo@email.com" required>
+    </div>
+
+    <div class="Input">
+      <p class="Text">Senha</p>
+      <input id="senha" type="password" class="Text" placeholder="Senha" required>
+    </div>
+
+    <button type="submit" class="Button">Cadastrar-se</button>
+    <a href="./Login.html"><p class="Text">Tem Conta? Entre</p></a>
+  </form>
+
+        <script>
+        const formCadastro = document.querySelector("#form-cadastro");
+
+        formCadastro.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const nome = document.querySelector("#nome").value;
+            const email = document.querySelector("#email").value;
+            const senha = document.querySelector("#senha").value;
+
+            const res = await fetch("http://localhost:3001/api/cadastro",{
+                method: "POST",
+                headers: { "Content-Type" : "application/json"},
+                body: JSON.stringify({nome, email, senha})
+            });
+
+            const data = await res.json();
+            alert(data.mensagem);
+
+            if (res.ok && data.ok){
+                windows.location.href = "./Login.html";
+                window.location.href = "./Home.html";
+            }
+            
+        });
+        </script>
 </body>
 </html>

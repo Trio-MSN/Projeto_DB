@@ -43,6 +43,21 @@ input[type="text"]{
         border-color: #EAFF64
     }
 }
+
+input[type="email"]{
+    padding: auto;
+    height: 44px;
+    width: 100%;
+    border: 1px solid #565D65;
+    border-radius: 6px;
+    background-color: #0D1014;
+    box-sizing: border-box;
+    &:hover{
+        border: 1px solid #EAFF64;
+        border-color: #EAFF64
+    }
+}
+
  input[type="password"]{
         padding: auto;
     height: 44px;

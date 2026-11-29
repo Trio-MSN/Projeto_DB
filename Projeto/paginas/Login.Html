@@ -1,26 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .Button a{
+            text-decoration: none;
+        }
+    </style>
 </head>
 <body>
-    <div className='container'>
-            <div>
-                <p className='Logo'>Game Library</p>
-            </div>
+    <form id="form-login" class="container">
+        <p class="Logo">Game Library</p>
 
-            <div className="Input">
-                <p className="Text">Email</p>
-                <input type="Text" className='Text' placeholder="exemplo@email.com"></input>
-            </div>
-            <div className="Input">
-                <p className="Text">Senha</p>
-                <input type="password" className='Text' placeholder="Senha"></input>
-            </div>
-            <button className='Button'><a href="/Home">logar</a></button>
-            <a href='/Cadastro'><p className='Text'>Não tem conta? Cadastre-se</p></a>
+        <div class="Input">
+        <p class="Text">Email</p>
+        <input id="email" type="email" class="Text" placeholder="exemplo@email.com" required>
         </div>
+
+        <div class="Input">
+        <p class="Text">Senha</p>
+        <input id="senha" type="password" class="Text" placeholder="Senha" required>
+        </div>
+
+        <button type="submit" class="Button">Logar</button>
+        <a href="./Cadastro.html"><p class="Text">Não tem conta? Cadastre-se</p></a>
+    </form>
+
+        <script>
+
+        const formLogin = document.querySelector("#form-login");
+
+        formLogin.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.querySelector("#email").value;
+        const senha = document.querySelector("#senha").value;
+
+        const res = await fetch("http://localhost:3001/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, senha })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.ok) {
+            localStorage.setItem("usuarioLogado", JSON.stringify(data.usuario));
+            window.location.href = "./Home.html";
+        } else {
+            alert(data.mensagem);
+        }
+        });
+        </script>
 </body>
 </html>
