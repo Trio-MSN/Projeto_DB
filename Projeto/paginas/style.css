@@ -19,8 +19,10 @@ body{
     
 }
 .Logo{
-    
-    color:#F4F5F6;
+    color: transparent;
+    background-image: linear-gradient(to right, #F4F5F6, #DFFF32);
+    -webkit-background-clip: text;
+    background-clip: text;
     font-weight: 600;
 }
 .Text{
