@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Nexus</title>
     <link rel="stylesheet" href="home.css">
 </head>
 <body>
@@ -75,14 +75,11 @@
 
         <div class="carrinho-container">
 
-            <button class="fechar-carrinho" id="fecharCarrinho">
-                &times;
-            </button>
 
             <h2>Meu Carrinho</h2>
 
             <div class="lista-carrinho" id="listaCarrinho">
-                <p>Seu carrinho está vazio.</p>
+                <pclass = "pcarrinho">Seu carrinho está vazio.</p>
             </div>
 
             <div class="carrinho-total">
@@ -93,8 +90,9 @@
                 </button>
         </div>
     </div>
-</body>
+</div>
 <script>
+
     const modal = document.getElementById("modalJogo");
 
     const modalConteudo = document.querySelector(".modal-conteudo");
@@ -133,6 +131,48 @@
         }
 
     });
+    
+
+async function carregarJogos() {
+
+    const resposta = await fetch("Buscar.php");
+    const jogos = await resposta.json();
+
+    const lista = document.querySelector("Lista");
+
+    lista.innerHTML = "";
+
+
+    
+    jogos.forEach(jogo => {
+
+        const card = document.createElement("div");
+        card.classList.add("card-jogo");
+
+        card.innerHTML = `
+            <img src="${jogo.imagem}" alt="${jogo.nome}">
+
+            <div class="info-jogo">
+                <h3>${jogo.nome}</h3>
+                <p>${jogo.categoria}</p>
+                <span>R$ ${jogo.preco}</span>
+            </div>
+        `;
+
+        card.addEventListener("click", () => {
+        abrirModal(jogo);
+    });
+
+    lista.appendChild(card);
+
+
+    });
+}
+
+carregarJogos();
+
+    
 
 </script>
+</body>
 </html>

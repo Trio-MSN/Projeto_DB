@@ -76,14 +76,11 @@
 
         <div class="carrinho-container">
 
-            <button class="fechar-carrinho" id="fecharCarrinho">
-                &times;
-            </button>
 
-            <h2>Meu Carrinho</h2>
+            <h2 class = "fontcarrinho">Meu Carrinho</h2>
 
             <div class="lista-carrinho" id="listaCarrinho">
-                <p>Seu carrinho está vazio.</p>
+                <p class = "pcarrinho">Seu carrinho está vazio.</p>
             </div>
 
             <div class="carrinho-total">
@@ -99,6 +96,14 @@
 </div>
 </body>
 <script>
+    
+
+let carrinho = [];
+
+    const lista = document.querySelector(".Lista");
+
+    const API = "http://localhost:3001";
+
     const modal = document.getElementById("modalJogo");
 
     const modalConteudo = document.querySelector(".modal-conteudo");
@@ -106,6 +111,8 @@
     const fecharModal = document.getElementById("fecharModal");
 
     function abrirModal(jogo) {
+
+        jogoAtual = jogo;
 
         document.getElementById("modalNome").textContent = jogo.nome;
 
@@ -122,7 +129,7 @@
             });
 
         modalConteudo.style.backgroundImage =
-            `url("${jogo.imagem}")`;
+            `url("${jogo.imagem_Fundo || jogo.imagem}")`;
 
         modal.classList.add("ativo");
     }
@@ -137,44 +144,87 @@
         }
 
     });
-    
 
-async function carregarJogos() {
+    async function carregarJogos() {
+        try {
+            const resposta = await fetch(`${API}/api/jogos`);
+            if (!resposta.ok) throw new Error(`Servidor respondeu ${resposta.status}`);
+            const dados = await resposta.json();
+            const jogos = dados.jogos;
 
-    const resposta = await fetch("Buscar.php");
-    const jogos = await resposta.json();
+            lista. innerHTML = "";
 
-    const lista = document.querySelector("Lista");
-
-    lista.innerHTML = "";
-
-
-    
-    jogos.forEach(jogo => {
-
-        const card = document.createElement("div");
-        card.classList.add("card-jogo");
-
-        card.innerHTML = `
-            <img src="${jogo.imagem}" alt="${jogo.nome}">
-
-            <div class="info-jogo">
+            jogos.forEach(jogo =>{
+                const card = document.createElement("div");
+                card.className = "card-jogo";
+                card.innerHTML = ` <img src="${jogo.imagem}" alt="${jogo.nome}">
                 <h3>${jogo.nome}</h3>
-                <p>${jogo.categoria}</p>
-                <span>R$ ${jogo.preco}</span>
-            </div>
-        `;
+                `;
+                card.addEventListener("click", () => abrirModal(jogo));
+                lista.appendChild(card);
+            });
 
-        card.addEventListener("click", () => {
-        abrirModal(jogo);
+        }catch (erro){
+            console.error("Erro ao carregar os jogos: ", erro )
+            lista.innerHTML = "<p> não é possivel carregar os jogos </p>";
+        }
+    }
+
+    carregarJogos();
+
+    const carrinhoModal = document.getElementById("carrinhoModal");
+    const listaCarrinho = document.getElementById("listaCarrinho");
+    const totalCarrinho = document.getElementById("totalCarrinho");
+
+    
+    let jogoAtual = null;
+
+    const formatar = (valor) => 
+    Number(valor).toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+
+    function renderizarCarrinho () {
+        if (carrinho.length === 0){
+            listaCarrinho.innerHTML = "<p>Seu carrinho esta vazio.</p>";
+            totalCarrinho.textContent = formatar(0);
+            return;
+        }
+
+        listaCarrinho.innerHTML = "";
+        let total = 0;
+
+        carrinho.forEach((jogo, i) => {
+            total += Number(jogo.preco);
+            const item = document.createElement("div");
+            item.className = "item-carrinho";
+            item.innerHTML = `
+            <span>${jogo.nome} - ${formatar(jogo.preco)}</span>
+            <button data-i="${i}">Remover</button>
+            `;
+            listaCarrinho.appendChild(item);
+        });
+
+        totalCarrinho.textContent = formatar(total);
+    }
+
+        document.querySelector(".Carrinho").addEventListener("click", () => {
+        carrinhoModal.classList.add("ativo");
     });
 
-    lista.appendChild(card);
-
-
+    document.getElementById("btnCarrinho").addEventListener("click", () => {
+        if (jogoAtual && !carrinho.some(j => j.id === jogoAtual.id)) {
+            carrinho.push(jogoAtual);
+            renderizarCarrinho();
+        }
+        modal.classList.remove("ativo");
     });
-}
 
-carregarJogos();
+    listaCarrinho.addEventListener("click", (e) => {
+        if (e.target.dataset.i !== undefined) {
+            carrinho.splice(e.target.dataset.i, 1);
+            renderizarCarrinho();
+        }
+    });
+
+
 </script>
 </html>
