@@ -116,6 +116,9 @@ let carrinho = [];
 
     const fecharModal = document.getElementById("fecharModal");
 
+    const btnAbrirCarrinho = document.getElementById("abrirCarrinho");
+    
+
     function abrirModal(jogo) {
 
         jogoAtual = jogo;
@@ -149,6 +152,9 @@ let carrinho = [];
             modal.classList.remove("ativo");
         }
 
+    });
+    btnAbrirCarrinho.addEventListener("click", () => {
+        carrinhoModal.classList.toggle("ativo");
     });
 
     async function carregarJogos() {
@@ -213,7 +219,7 @@ let carrinho = [];
     }
 
         document.querySelector(".Carrinho").addEventListener("click", () => {
-        carrinhoModal.classList.add("ativo");
+        carrinhoModal.classList.toggle("ativo");
     });
 
     document.getElementById("btnCarrinho").addEventListener("click", () => {
