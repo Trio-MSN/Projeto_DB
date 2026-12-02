@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexus</title>
+    <title>Biblioteca</title>
     <link rel="stylesheet" href="home.css">
 </head>
 <body>
@@ -12,12 +12,11 @@
         <div class="aside-buttons">
             <a href="Home.html" class="aside-button">Loja</a>
             <a href="Biblioteca.html" class="aside-button"> Biblioteca</a>
-            <button class="Carrinho">🛒 Carrinho</button>
+            <button class="aside-button" id="Logout">Sair</button>
         </div>
     </aside>
     <div class="container">
         <div class="barra-superior"> 
-            
         <button class="usuario">
             <div class="avatar" id="avatar">Pr</div>
         </button>
@@ -148,8 +147,12 @@ async function carregarJogos() {
     const jogos = dados.jogos;
 
     const lista = document.querySelector(".Lista");
-
-    lista.innerHTML = jogos.length ? "" : "<p>Você ainda não comprou nenhum jogo</p";
+    
+     if(jogos.length===0){
+            lista.classList.add("sem-jogos");
+            lista.innerHTML = jogos.length ? "" : '<p class="ncarregado">Você ainda não comprou nenhum jogo, volte a loja para explorar todo o catálogo</p>';
+        }
+    
 
 
     
@@ -170,11 +173,14 @@ async function carregarJogos() {
 
         card.addEventListener("click", () => {
         abrirModal(jogo);
+       
+
 
     });
 
     lista.appendChild(card);
 
+   
 
     });
     
@@ -184,7 +190,16 @@ async function carregarJogos() {
 }
 }
 
+
 carregarJogos();
+
+document.getElementById("Logout").addEventListener("click", () => {
+
+    localStorage.removeItem("usuarioLogado");
+
+    window.location.href = "./Login.Html";
+
+});
 
     
 

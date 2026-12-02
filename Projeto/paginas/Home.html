@@ -12,15 +12,14 @@
         <div class="aside-buttons">
             <a href="Home.html" class="aside-button">Loja</a>
             <a href="Biblioteca.html" class="aside-button"> Biblioteca</a>
-            <button class="Carrinho" id="abrirCarrinho">🛒Carrinho</button>
+            <button class="aside-button" id="abrirCarrinho">🛒Carrinho</button>
+            <button class="aside-button" id="Logout">Sair</button>
         </div>
     </aside>
     <div class="container">
         <div class="barra-superior"> 
-            <input type="text" placeholder="Buscar na Loja" class="Busca"></input>
         <button class="usuario">
             <div class="avatar" id="avatar">Pr</div>
-
         </button>
         </div>
         <div class="Explorar">
@@ -57,7 +56,7 @@
                         <h2 id="modalPreco">R$ 0,00</h2>
 
                         <button class="btn-carrinho" id="btnCarrinho">
-                            🛒 ADICIONAR AO CARRINHO
+                            ADICIONAR AO CARRINHO
                         </button>
 
                     </div>
@@ -193,7 +192,7 @@ let jogoAtual = null;
 
     function renderizarCarrinho () {
         if (carrinho.length === 0){
-            listaCarrinho.innerHTML = "<p>Seu carrinho esta vazio.</p>";
+            listaCarrinho.innerHTML = '<p class = "pcarrinho">Seu carrinho está vazio.</p>';
             totalCarrinho.textContent = formatar(0);
             return;
         }
@@ -215,7 +214,7 @@ let jogoAtual = null;
         totalCarrinho.textContent = formatar(total);
     }
 
-        document.querySelector(".Carrinho").addEventListener("click", () => {
+        document.getElementById("abrirCarrinho").addEventListener("click", () => {
         carrinhoModal.classList.toggle("ativo");
     });
 
@@ -264,6 +263,13 @@ let jogoAtual = null;
             alert("Erro ao finalizar: " + erro.message);
         }
     })
+    document.getElementById("Logout").addEventListener("click", () => {
+
+    localStorage.removeItem("usuarioLogado");
+
+    window.location.href = "./Login.Html";
+
+    });
 
 
 </script>

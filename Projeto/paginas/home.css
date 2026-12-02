@@ -56,7 +56,7 @@ header{
     align-items: center;
     justify-content: center;
     width: 100%;
-    font-size: 20px ;
+    font-size: 30px ;
     font-weight: 600;
     color: transparent;
     background-image: linear-gradient(to right, #F4F5F6, #DFFF32);
@@ -67,17 +67,23 @@ header{
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    min-height: 20vh;
 }
 .aside-button{
     display: flex;
+    color: #C8CDD0;
     align-items: center;
     cursor: pointer;
     font-size: 17px;
     text-decoration: none;
+    border: none;
+    background: transparent;
+    
     &:hover{
-        color: white;
+        color: #EAFF64;
         transform: scale(1.04);
-        
+        transition: 0.5s;
     }
 }
 
@@ -85,7 +91,8 @@ header{
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    padding: 10px 20px;
+    padding: 10px 0px;
+
 }
 
 .usuario{
@@ -111,18 +118,14 @@ header{
 
 }
 
-.Carrinho{
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    color:white;
-}
+
 
 .carrinho-overlay{
     display: none;
     flex-direction: column;
     align-items: center;
     background-color: #12161B;
+    min-width:15vw ;
     &.ativo{
         display: flex;
     }
@@ -159,7 +162,7 @@ header{
     align-items: center;
     width: 100%;
     padding: 8px;
-    background-color: #DFFF32;
+    background-color:#DFFF32;
     font-size: 14px;
     border: none;
     border-radius: 3px;
@@ -170,7 +173,7 @@ header{
     transition: 0.2s;
     white-space: nowrap;
     &:hover{
-        background: white;
+        background: #EAFF64;
         transform: scale(1.01);
     }
 }
@@ -326,7 +329,7 @@ h2{
     transition: 0.2s;
     white-space: nowrap;
     &:hover{
-        background: white;
+        background: #EAFF64;
         transform: scale(1.03);
     }
 }
@@ -334,11 +337,25 @@ h2{
 .Lista{
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    align-items: center;
     gap: 7px;
     align-items: start;
     margin-left: 25px;
+    &.sem-jogos{
+        display: flex;
+        align-items: center;
+        justify-content:center ;
+        min-height:50vh ;
+        min-width: 100%;
+    }
 }
 
+.ncarregado{
+    color: #ffffff;
+    text-align: center;
+    font-weight: 600;
+    font-size: 35px;
+}
 .lista-carrinho{
     display: flex;
     flex-direction: column;
@@ -409,6 +426,7 @@ h3{
     font-size: 15px;
     display: flex;
     justify-content: center;
+    text-align: center;
 }
 
 .fechar-modal {
