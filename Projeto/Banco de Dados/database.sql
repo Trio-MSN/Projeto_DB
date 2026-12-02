@@ -26,6 +26,7 @@ CREATE TABLE if not exists pedidos (
   jogo_id INT NOT NULL,
   status ENUM('carrinho', 'comprado') NOT NULL DEFAULT 'carrinho',
   data_pedido TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (usuario_id, jogo_id),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
   FOREIGN KEY (jogo_id) REFERENCES jogos(id)
 );
