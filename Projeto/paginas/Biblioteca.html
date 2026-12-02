@@ -58,10 +58,6 @@
 
                         <h2 id="modalPreco">R$ 0,00</h2>
 
-                        <button class="btn-carrinho" id="btnCarrinho">
-                            🛒 ADICIONAR AO CARRINHO
-                        </button>
-
                     </div>
 
                 </div>
@@ -93,11 +89,23 @@
 </div>
 <script>
 
+    const API = "http://localhost:3001";
+
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+    if (!usuario){
+        window.location.href = "/Login.html";
+    }
+
+    const lista = document.querySelector(".Lista");
+
     const modal = document.getElementById("modalJogo");
 
     const modalConteudo = document.querySelector(".modal-conteudo");
 
     const fecharModal = document.getElementById("fecharModal");
+
+    const formatar = (valor) =>
+    Number(valor).toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
 
     function abrirModal(jogo) {
 
@@ -110,13 +118,10 @@
             jogo.descricao;
 
         document.getElementById("modalPreco").textContent =
-            Number(jogo.preco).toLocaleString("pt-BR", {
-                style: "currency",
-                currency: "BRL"
-            });
+            formatar(jogo.preco);
 
         modalConteudo.style.backgroundImage =
-            `url("${jogo.imagem}")`;
+            `url("${jogo.imagem_fundo || jogo.imagem}")`;
 
         modal.classList.add("ativo");
     }
@@ -134,13 +139,16 @@
     
 
 async function carregarJogos() {
+    try{
+    
+    const resposta = await fetch(`${API}/api/biblioteca/${usuario.id}`);
+    if (!resposta.ok) throw new Error(`Servidor respondeu ${resposta.status}`);
+    const dados = await resposta.json();
+    const jogos = dados.jogos;
 
-    const resposta = await fetch("Buscar.php");
-    const jogos = await resposta.json();
+    const lista = document.querySelector(".Lista");
 
-    const lista = document.querySelector("Lista");
-
-    lista.innerHTML = "";
+    lista.innerHTML = jogos.length ? "" : "<p>Você ainda não comprou nenhum jogo</p";
 
 
     
@@ -161,12 +169,18 @@ async function carregarJogos() {
 
         card.addEventListener("click", () => {
         abrirModal(jogo);
+
     });
 
     lista.appendChild(card);
 
 
     });
+    
+} catch (erro) {
+        console.error("Erro ao carregar a biblioteca:", erro);
+        lista.innerHTML = `<p>Não foi possível carregar: ${erro.message}</p>`;
+}
 }
 
 carregarJogos();

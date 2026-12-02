@@ -86,7 +86,7 @@
             <div class="carrinho-total">
                 <h3>Total: <span id="totalCarrinho">R$ 0,00</span></h3>
 
-                <button class="finalizar-compra">
+                <button class="finalizar-compra" id = "finalizarCompra">
                     Finalizar compra
                 </button>
             </div>
@@ -99,6 +99,12 @@
     
 
 let carrinho = [];
+
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+    if(!usuario){
+        window.location.href = "./Login.Html";
+    }
 
     const lista = document.querySelector(".Lista");
 
@@ -129,7 +135,7 @@ let carrinho = [];
             });
 
         modalConteudo.style.backgroundImage =
-            `url("${jogo.imagem_Fundo || jogo.imagem}")`;
+            `url("${jogo.imagem_fundo || jogo.imagem}")`;
 
         modal.classList.add("ativo");
     }
@@ -224,6 +230,37 @@ let carrinho = [];
             renderizarCarrinho();
         }
     });
+
+    document.getElementById("finalizarCompra").addEventListener("click", async() => {
+
+        if(carrinho.length===0){
+            alert("seu carrinho está vazio");
+            return;
+        }
+
+        
+
+        try{
+            const resposta = await fetch(`${API}/api/comprar`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json"},
+                body: JSON.stringify({
+                    usuarioId: usuario.id,
+                    jogoIds: carrinho.map(j => j.id)
+                })
+            });
+            const dados = await resposta.json();
+            if (!dados.ok) throw new Error(dados.mensagem);
+
+            carrinho = [];
+            renderizarCarrinho();
+            carrinhoModal.classList.remove("ativo");
+            alert("Compra realizada! Seus jogos estão na biblioteca");
+        } catch (erro){
+            console.error(erro);
+            alert("Erro ao finalizar: " + erro.message);
+        }
+    })
 
 
 </script>

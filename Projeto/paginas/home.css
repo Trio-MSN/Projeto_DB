@@ -72,7 +72,13 @@ header{
     display: flex;
     align-items: center;
     cursor: pointer;
+    font-size: 17px;
     text-decoration: none;
+    &:hover{
+        color: white;
+        transform: scale(1.04);
+        
+    }
 }
 .Carrinho{
     border: none;
@@ -98,6 +104,17 @@ header{
     margin: 5px;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.829);
+}
+
+.info-jogo p {
+    display: flex;
+    justify-content: center;
+    color: #d8ff29ec;
+}
+
+.info-jogo span{
+    margin-left: 8px;
+    color: white;
 }
 
 .finalizar-compra{
@@ -143,6 +160,9 @@ h2{
     overflow: hidden;
     transition: 0.3s;
     cursor: pointer;
+    &:hover{
+        transform: scale(1.03);
+    }
 }
 .modal-overlay {
     position: fixed;
