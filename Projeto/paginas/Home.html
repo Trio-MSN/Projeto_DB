@@ -21,9 +21,6 @@
         <button class="usuario">
             <div class="avatar" id="avatar">Pr</div>
 
-            <div class="info-usuario">
-                <span class="nome" id="nomeUsuario">Player</span>
-            </div>
         </button>
         </div>
         <div class="Explorar">
@@ -99,12 +96,17 @@
     
 
 let carrinho = [];
+let jogoAtual = null;
 
     const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+    
 
     if(!usuario){
         window.location.href = "./Login.Html";
     }
+
+    document.getElementById("avatar").textContent = usuario.nome.slice(0, 1).toUpperCase();
+
 
     const lista = document.querySelector(".Lista");
 
@@ -153,9 +155,6 @@ let carrinho = [];
         }
 
     });
-    btnAbrirCarrinho.addEventListener("click", () => {
-        carrinhoModal.classList.toggle("ativo");
-    });
 
     async function carregarJogos() {
         try {
@@ -188,8 +187,6 @@ let carrinho = [];
     const listaCarrinho = document.getElementById("listaCarrinho");
     const totalCarrinho = document.getElementById("totalCarrinho");
 
-    
-    let jogoAtual = null;
 
     const formatar = (valor) => 
     Number(valor).toLocaleString("pt-BR", {style: "currency", currency: "BRL"});

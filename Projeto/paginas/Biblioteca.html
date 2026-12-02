@@ -20,9 +20,6 @@
             
         <button class="usuario">
             <div class="avatar" id="avatar">Pr</div>
-            <div class="info-usuario">
-                <span class="nome" id="nomeUsuario">Player</span>
-            </div>
         </button>
         </div>
         <div class="Explorar">
@@ -92,9 +89,13 @@
     const API = "http://localhost:3001";
 
     const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
-    if (!usuario){
-        window.location.href = "/Login.html";
+    
+
+    if(!usuario){
+        window.location.href = "./Login.Html";
     }
+
+    document.getElementById("avatar").textContent = usuario.nome.slice(0, 1).toUpperCase();
 
     const lista = document.querySelector(".Lista");
 
